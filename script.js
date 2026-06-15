@@ -9,27 +9,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const hamburger = document.querySelector('.hamburger');
   const navMenu = document.querySelector('.nav-menu');
 
-  // Highlight active link on scroll
-  const onScroll = () => {
-    let scrollPos = window.scrollY + 150; // offset for nav bar
+  // Set active link based on current page URL
+  const currentPath = window.location.pathname;
+  const currentPage = currentPath.split('/').pop();
 
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-
-      if (scrollPos >= top && scrollPos < top + height) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${id}` || (id === 'home' && link.getAttribute('href') === '#')) {
-            link.classList.add('active');
-          }
-        });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    const linkHref = link.getAttribute('href');
+    if (currentPage === '' || currentPage === 'index.html') {
+      if (linkHref === 'index.html' || linkHref === '' || linkHref === '#') {
+        link.classList.add('active');
       }
-    });
-  };
-
-  window.addEventListener('scroll', onScroll);
+    } else {
+      if (linkHref === currentPage) {
+        link.classList.add('active');
+      }
+    }
+  });
 
   // Hamburger Menu Toggle
   hamburger.addEventListener('click', () => {
@@ -40,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
       navMenu.style.left = '0';
       navMenu.style.width = '100%';
       navMenu.style.flexDirection = 'column';
-      navMenu.style.background = 'rgba(2, 6, 23, 0.95)';
+      navMenu.style.background = 'rgba(248, 250, 252, 0.98)';
       navMenu.style.padding = '1rem 2rem';
       navMenu.style.borderBottom = '1px solid var(--glass-border)';
       navMenu.style.gap = '1.25rem';
@@ -174,17 +170,21 @@ document.addEventListener('DOMContentLoaded', () => {
     predictedPriceLabel.textContent = formattedPrice;
   };
 
-  // Attach event listeners to all sliders
-  for (const key in inputs) {
-    inputs[key].addEventListener('input', () => {
-      // Update text label if it exists
-      if (labels[key]) {
-        labels[key].textContent = inputs[key].value;
+  // Attach event listeners to all sliders (only if simulator elements exist on page)
+  if (inputs.rm) {
+    for (const key in inputs) {
+      if (inputs[key]) {
+        inputs[key].addEventListener('input', () => {
+          // Update text label if it exists
+          if (labels[key]) {
+            labels[key].textContent = inputs[key].value;
+          }
+          calculatePrice();
+        });
       }
-      calculatePrice();
-    });
-  }
+    }
 
-  // Initial Calculation
-  calculatePrice();
+    // Initial Calculation
+    calculatePrice();
+  }
 });

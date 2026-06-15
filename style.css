@@ -115,14 +115,28 @@ header {
 
 .nav-link {
   font-family: var(--font-header);
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: 0.92rem;
+  font-weight: 600;
   color: var(--text-slate);
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: 1.5px solid transparent;
+  display: inline-block;
 }
 
-.nav-link:hover, .nav-link.active {
+.nav-link:hover {
   color: var(--accent-purple);
-  text-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+}
+
+.nav-link.active {
+  color: var(--accent-purple);
+  background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)) padding-box,
+              linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-cyan) 100%) border-box;
+  border: 1.5px solid transparent;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.08);
 }
 
 .hamburger {

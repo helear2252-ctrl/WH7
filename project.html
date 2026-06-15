@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Boston Housing AI Lab - Predicting housing value with CRISP-DM, Machine Learning, and Multiple Linear Regression.">
+  <title>Boston Housing AI Lab - Project Overview</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Boston Housing AI Lab</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link" id="nav-home">Home</a></li>
+        <li><a href="project.html" class="nav-link active" id="nav-project">Project Overview</a></li>
+        <li><a href="workflow.html" class="nav-link" id="nav-workflow">CRISP-DM Workflow</a></li>
+        <li><a href="results.html" class="nav-link" id="nav-results">Model Results</a></li>
+        <li><a href="feature-selection.html" class="nav-link" id="nav-features">Feature Selection</a></li>
+        <li><a href="algorithms.html" class="nav-link" id="nav-algorithms">10 Algorithms</a></li>
+        <li><a href="demo.html" class="nav-link" id="nav-demo">Streamlit Demo</a></li>
+        <li><a href="about.html" class="nav-link" id="nav-about">About</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Toggle Navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Project Overview Section -->
+  <section id="overview" style="padding-top: 8rem;">
+    <div class="section-header">
+      <span class="section-tag">Dataset Profile</span>
+      <h2 class="section-title">Project Overview</h2>
+      <p class="section-subtitle">Understanding the foundation of our predictive housing evaluation study.</p>
+    </div>
+
+    <div class="overview-content">
+      <div class="overview-text">
+        <h3>The Boston Housing Dataset</h3>
+        <p>This project leverages the classic Boston Housing dataset to construct statistical and machine learning models aimed at predicting median home values across suburban tracts in Boston.</p>
+        <p>By analyzing the socio-economic, environmental, and structural features of 506 residential areas, we build a robust regressor to help buyers, sellers, and urban planners evaluate local housing rates.</p>
+        
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-bullet">▲</div>
+            <div class="feature-details">
+              <strong>Structural Quality (rm)</strong>
+              <span>Average number of rooms per dwelling.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-bullet">▼</div>
+            <div class="feature-details">
+              <strong>Demographic Profile (lstat)</strong>
+              <span>Percentage of lower status population.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-bullet">■</div>
+            <div class="feature-details">
+              <strong>Public Resources (ptratio)</strong>
+              <span>Pupil-teacher ratio by town.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-bullet">◆</div>
+            <div class="feature-details">
+              <strong>Environmental Factor (nox)</strong>
+              <span>Nitric oxides concentration (parts per 10 million).</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-glass overview-stats">
+        <div class="stat-box">
+          <span class="stat-value">506</span>
+          <span class="stat-label">Total Data Samples</span>
+        </div>
+        <hr style="border-color: var(--glass-border);">
+        <div class="stat-box">
+          <span class="stat-value">13</span>
+          <span class="stat-label">Predictive Features</span>
+        </div>
+        <hr style="border-color: var(--glass-border);">
+        <div class="stat-box">
+          <span class="stat-value">medv</span>
+          <span class="stat-label">Target Variable ($1,000s)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-container">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Boston Housing AI Lab</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="project.html">Project Overview</a>
+        <a href="workflow.html">CRISP-DM Workflow</a>
+        <a href="results.html">Model Results</a>
+        <a href="demo.html">Streamlit Demo</a>
+      </div>
+      <p class="footer-copy">Boston Housing AI Lab &copy; 2026. Designed for Portfolio Showcase. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Boston Housing AI Lab - Predicting housing value with CRISP-DM, Machine Learning, and Multiple Linear Regression.">
+  <title>Boston Housing AI Lab - Feature Selection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Boston Housing AI Lab</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link" id="nav-home">Home</a></li>
+        <li><a href="project.html" class="nav-link" id="nav-project">Project Overview</a></li>
+        <li><a href="workflow.html" class="nav-link" id="nav-workflow">CRISP-DM Workflow</a></li>
+        <li><a href="results.html" class="nav-link" id="nav-results">Model Results</a></li>
+        <li><a href="feature-selection.html" class="nav-link active" id="nav-features">Feature Selection</a></li>
+        <li><a href="algorithms.html" class="nav-link" id="nav-algorithms">10 Algorithms</a></li>
+        <li><a href="demo.html" class="nav-link" id="nav-demo">Streamlit Demo</a></li>
+        <li><a href="about.html" class="nav-link" id="nav-about">About</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Toggle Navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Feature Selection Performance Section -->
+  <section id="features" style="padding-top: 8rem;">
+    <div class="section-header">
+      <span class="section-tag">Feature Selection</span>
+      <h2 class="section-title">Advanced Selection Analysis</h2>
+      <p class="section-subtitle">Comparing 9 selection algorithms to discover the optimal feature subsets.</p>
+    </div>
+
+    <div class="feature-content">
+      <div class="img-container">
+        <img src="feature_selection_performance_allinone.png" alt="9 Feature Selection Methods Performance Comparison Curves">
+      </div>
+
+      <div class="feature-text-block">
+        <h3>Sub-feature Consistency</h3>
+        <p>To identify whether the model's performance can be achieved with fewer features, we executed 9 separate feature selectors and tracked their curves as the feature subset size (k) expanded from 1 to 5.</p>
+        <p>Across all 9 algorithms, <strong>lstat</strong> (lower-status demographic density) and <strong>rm</strong> (average room count) emerged as the top two critical components, confirming the model's structural and demographic importance.</p>
+        
+        <h4>Implemented Selectors:</h4>
+        <div class="algo-tags">
+          <span class="algo-tag">Pearson Correlation</span>
+          <span class="algo-tag">Spearman Correlation</span>
+          <span class="algo-tag">F-test Regression</span>
+          <span class="algo-tag">Mutual Info</span>
+          <span class="algo-tag">RFE (Recursive Elimination)</span>
+          <span class="algo-tag">Sequential Forward (SFS)</span>
+          <span class="algo-tag">Sequential Backward (SBS)</span>
+          <span class="algo-tag">Lasso L1 Selection</span>
+          <span class="algo-tag">Random Forest Importance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-container">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Boston Housing AI Lab</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="project.html">Project Overview</a>
+        <a href="workflow.html">CRISP-DM Workflow</a>
+        <a href="results.html">Model Results</a>
+        <a href="demo.html">Streamlit Demo</a>
+      </div>
+      <p class="footer-copy">Boston Housing AI Lab &copy; 2026. Designed for Portfolio Showcase. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

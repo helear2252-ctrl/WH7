@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Boston Housing AI Lab - Predicting housing value with CRISP-DM, Machine Learning, and Multiple Linear Regression.">
+  <title>Boston Housing AI Lab - CRISP-DM Workflow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Boston Housing AI Lab</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link" id="nav-home">Home</a></li>
+        <li><a href="project.html" class="nav-link" id="nav-project">Project Overview</a></li>
+        <li><a href="workflow.html" class="nav-link active" id="nav-workflow">CRISP-DM Workflow</a></li>
+        <li><a href="results.html" class="nav-link" id="nav-results">Model Results</a></li>
+        <li><a href="feature-selection.html" class="nav-link" id="nav-features">Feature Selection</a></li>
+        <li><a href="algorithms.html" class="nav-link" id="nav-algorithms">10 Algorithms</a></li>
+        <li><a href="demo.html" class="nav-link" id="nav-demo">Streamlit Demo</a></li>
+        <li><a href="about.html" class="nav-link" id="nav-about">About</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Toggle Navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- CRISP-DM Workflow Section -->
+  <section id="workflow" class="card-glass" style="margin-top: 8rem; margin-bottom: 4rem;">
+    <div class="section-header">
+      <span class="section-tag">Methodology</span>
+      <h2 class="section-title">CRISP-DM Workflow</h2>
+      <p class="section-subtitle">How we structure our analytics and modeling lifecycle from start to deployment.</p>
+    </div>
+
+    <div class="workflow-grid">
+      <div class="card-glass workflow-card">
+        <div class="workflow-step">01</div>
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          Business Understanding
+        </h3>
+        <p>Define housing valuation objectives. Identify how predicting median values assists buyers in planning and urban planners in assessing demographic growth.</p>
+      </div>
+
+      <div class="card-glass workflow-card">
+        <div class="workflow-step">02</div>
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Data Understanding
+        </h3>
+        <p>Ingest the 506 housing records. Check statistical metrics, missing values, duplicates, and target correlations (specifically focusing on rm, lstat, and ptratio).</p>
+      </div>
+
+      <div class="card-glass workflow-card">
+        <div class="workflow-step">03</div>
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+          Data Preparation
+        </h3>
+        <p>Separate target and features. Create scaling pipelines via ColumnTransformer and StandardScaler to stabilize weights, and split data into an 80/20 train-test split.</p>
+      </div>
+
+      <div class="card-glass workflow-card">
+        <div class="workflow-step">04</div>
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+            <line x1="7" y1="2" x2="7" y2="22"></line>
+            <line x1="17" y1="2" x2="17" y2="22"></line>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+          </svg>
+          Modeling
+        </h3>
+        <p>Train multiple linear regression architectures. Fit and test incremental models (from 1 variable up to all 13 features) and rank features using 9 selector algorithms.</p>
+      </div>
+
+      <div class="card-glass workflow-card">
+        <div class="workflow-step">05</div>
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          Evaluation
+        </h3>
+        <p>Assess performance using Train/Test split metrics and 5-Fold Cross Validation. Model 4 (All Features) shows the best generalization and lowest RMSE.</p>
+      </div>
+
+      <div class="card-glass workflow-card">
+        <div class="workflow-step">06</div>
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          Deployment
+        </h3>
+        <p>Save the serialized pipeline using joblib. Build and deploy a premium Streamlit dashboard to Streamlit Cloud for interactive simulations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-container">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Boston Housing AI Lab</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="project.html">Project Overview</a>
+        <a href="workflow.html">CRISP-DM Workflow</a>
+        <a href="results.html">Model Results</a>
+        <a href="demo.html">Streamlit Demo</a>
+      </div>
+      <p class="footer-copy">Boston Housing AI Lab &copy; 2026. Designed for Portfolio Showcase. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

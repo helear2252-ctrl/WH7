@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Boston Housing AI Lab - Predicting housing value with CRISP-DM, Machine Learning, and Multiple Linear Regression.">
+  <title>Boston Housing AI Lab - Model Results</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Boston Housing AI Lab</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link" id="nav-home">Home</a></li>
+        <li><a href="project.html" class="nav-link" id="nav-project">Project Overview</a></li>
+        <li><a href="workflow.html" class="nav-link" id="nav-workflow">CRISP-DM Workflow</a></li>
+        <li><a href="results.html" class="nav-link active" id="nav-results">Model Results</a></li>
+        <li><a href="feature-selection.html" class="nav-link" id="nav-features">Feature Selection</a></li>
+        <li><a href="algorithms.html" class="nav-link" id="nav-algorithms">10 Algorithms</a></li>
+        <li><a href="demo.html" class="nav-link" id="nav-demo">Streamlit Demo</a></li>
+        <li><a href="about.html" class="nav-link" id="nav-about">About</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Toggle Navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Model Results Section -->
+  <section id="results" style="padding-top: 8rem;">
+    <div class="section-header">
+      <span class="section-tag">Model Benchmark</span>
+      <h2 class="section-title">Model Results</h2>
+      <p class="section-subtitle">Comparing our 4 core Multiple Linear Regression configurations and explaining our final selection.</p>
+    </div>
+
+    <div class="results-container">
+      <div class="results-left">
+        <h3>Model Progression</h3>
+        <p>We evaluated incremental feature combinations. The performance highlights how adding critical variables reduces error and stabilizes cross-validation scores.</p>
+        
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Configuration</th>
+              <th>Features Used</th>
+              <th>Test R²</th>
+              <th>Test RMSE</th>
+              <th>CV R² Mean</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Model 1</td>
+              <td>rm only</td>
+              <td>0.370757</td>
+              <td>$6.79k</td>
+              <td>0.473312</td>
+            </tr>
+            <tr>
+              <td>Model 2</td>
+              <td>rm + lstat</td>
+              <td>0.573958</td>
+              <td>$5.59k</td>
+              <td>0.623752</td>
+            </tr>
+            <tr>
+              <td>Model 3</td>
+              <td>rm + lstat + ptratio</td>
+              <td>0.630253</td>
+              <td>$5.21k</td>
+              <td>0.664056</td>
+            </tr>
+            <tr class="model-highlight">
+              <td>Model 4 (Final)</td>
+              <td>All 13 Features</td>
+              <td>0.668759</td>
+              <td>$4.93k</td>
+              <td>0.715222</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="results-right">
+        <div class="final-model-box">
+          <div class="final-model-badge">Deployed Model</div>
+          <h3>Model 4: All Features</h3>
+          
+          <div class="final-model-kpi">
+            <div>
+              <span class="kpi-value">0.66876</span>
+              <span class="kpi-label">Test R² Score</span>
+            </div>
+            <div>
+              <span class="kpi-value">$4.93k</span>
+              <span class="kpi-label">Test RMSE</span>
+            </div>
+            <div>
+              <span class="kpi-value">0.71522</span>
+              <span class="kpi-label">CV R² Mean</span>
+            </div>
+          </div>
+
+          <h4 style="margin-bottom: 0.5rem; font-size: 1.05rem; color: var(--text-white);">Fitted Standardized Equation:</h4>
+          <div class="equation-box">
+            <code>medv = 22.53 - 0.93*crim + 1.08*zn + 0.14*indus + 0.68*chas - 2.06*nox + 2.67*rm + 0.02*age - 3.10*dis + 2.66*rad - 2.08*tax - 2.06*ptratio + 0.85*b - 3.74*lstat</code>
+          </div>
+          <p style="font-size: 0.85rem; line-height: 1.5;">Since the variables are standardized (mean=0, variance=1), the coefficient weights represent change in medv per standard deviation change. <strong>lstat</strong> and <strong>dis</strong> represent strong negative factors, while <strong>rm</strong>, <strong>rad</strong>, and <strong>zn</strong> represent positive price multipliers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-container">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Boston Housing AI Lab</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="project.html">Project Overview</a>
+        <a href="workflow.html">CRISP-DM Workflow</a>
+        <a href="results.html">Model Results</a>
+        <a href="demo.html">Streamlit Demo</a>
+      </div>
+      <p class="footer-copy">Boston Housing AI Lab &copy; 2026. Designed for Portfolio Showcase. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
