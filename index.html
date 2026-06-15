@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Boston Housing AI Lab - Predicting housing value with CRISP-DM, Machine Learning, and Multiple Linear Regression.">
+  <title>Boston Housing AI Lab - Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Boston Housing AI Lab</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="#" class="nav-link active" id="nav-home">Home</a></li>
+        <li><a href="#overview" class="nav-link" id="nav-overview">Overview</a></li>
+        <li><a href="#workflow" class="nav-link" id="nav-workflow">CRISP-DM</a></li>
+        <li><a href="#algorithms" class="nav-link" id="nav-algorithms">10 Algorithms</a></li>
+        <li><a href="#results" class="nav-link" id="nav-results">Model Results</a></li>
+        <li><a href="#features" class="nav-link" id="nav-features">Feature Selection</a></li>
+        <li><a href="#simulator" class="nav-link" id="nav-simulator">Simulator</a></li>
+        <li><a href="#about" class="nav-link" id="nav-about">About</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Toggle Navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-tag">MULTIPLE LINEAR REGRESSION STUDY</div>
+    <h1 class="hero-title">Boston Housing AI Lab</h1>
+    <p class="hero-copy">Predicting Housing Value with CRISP-DM, Machine Learning, and Multiple Linear Regression.</p>
+    
+    <div class="hero-cta">
+      <a href="#simulator" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        </svg>
+        Try Price Simulator
+      </a>
+      <a href="https://your-streamlit-app.streamlit.app" target="_blank" class="btn btn-secondary" id="open-streamlit-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        Open Interactive Dashboard
+      </a>
+    </div>
+
+    <!-- Key Focus Cards -->
+    <div class="hero-cards">
+      <div class="card-glass hero-card">
+        <div class="hero-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <h3>CRISP-DM Workflow</h3>
+        <p>A structured data science process ensuring alignment with business needs and rigorous deployment.</p>
+      </div>
+
+      <div class="card-glass hero-card">
+        <div class="hero-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+            <line x1="3" y1="12" x2="21" y2="3"></line>
+          </svg>
+        </div>
+        <h3>Multiple Linear Regression</h3>
+        <p>Fitting standard coefficient profiles on standardized variables to balance interpretability and power.</p>
+      </div>
+
+      <div class="card-glass hero-card">
+        <div class="hero-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <h3>Feature Selection Analysis</h3>
+        <p>Evaluating 9 distinct algorithms to identify optimal subsets and verify feature consensus.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Overview Section -->
+  <section id="overview">
+    <div class="section-header">
+      <span class="section-tag">Dataset Profile</span>
+      <h2 class="section-title">Project Overview</h2>
+      <p class="section-subtitle">Understanding the foundation of our predictive housing evaluation study.</p>
+    </div>
+
+    <div class="overview-content">
+      <div class="overview-text">
+        <h3>The Boston Housing Dataset</h3>
+        <p>This project leverages the classic Boston Housing dataset to construct statistical and machine learning models aimed at predicting median home values across suburban tracts in Boston.</p>
+        <p>By analyzing the socio-economic, environmental, and structural features of 506 residential areas, we build a robust regressor to help buyers, sellers, and urban planners evaluate local housing rates.</p>
+        
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-bullet">▲</div>
+            <div class="feature-details">
+              <strong>Structural Quality (rm)</strong>
+              <span>Average number of rooms per dwelling.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-bullet">▼</div>
+            <div class="feature-details">
+              <strong>Demographic Profile (lstat)</strong>
+              <span>Percentage of lower status population.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-bullet">■</div>
+            <div class="feature-details">
+              <strong>Public Resources (ptratio)</strong>
+              <span>Pupil-teacher ratio by town.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-bullet">◆</div>
+            <div class="feature-details">
+              <strong>Environmental Factor (nox)</strong>
+              <span>Nitric oxides concentration (parts per 10 million).</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-glass overview-stats">
+        <div class="stat-box">
+          <span class="stat-value">506</span>
+          <span class="stat-label">Total Data Samples</span>
+        </div>
+        <hr style="border-color: var(--glass-border);">
+        <div class="stat-box">
+          <span class="stat-value">13</span>
+          <span class="stat-label">Predictive Features</span>
+        </div>
+        <hr style="border-color: var(--glass-border);">
+        <div class="stat-box">
+          <span class="stat-value">medv</span>
+          <span class="stat-label">Target Variable ($1,000s)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRISP-DM Workflow Section -->
+  <section id="workflow" class="card-glass" style="margin-top: 4rem; margin-bottom: 4rem; background: rgba(15, 23, 42, 0.25);">
+    <div class="section-header">
+      <span class="section-tag">Methodology</span>
+      <h2 class="section-title">CRISP-DM Workflow</h2>
+      <p class="section-subtitle">How we structure our analytics and modeling lifecycle from start to deployment.</p>
+    </div>
+
+    <div class="workflow-grid">
+      <div class="card-glass workflow-card">
+        <div class="workflow-step">01</div>
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          Business Understanding
+        </h3>
+        <p>Define housing valuation objectives. Identify how predicting median values assists buyers in planning and urban planners in assessing demographic growth.</p>
+      </div>
+
+      <div class="card-glass workflow-card">
+        <div class="workflow-step">02</div>
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Data Understanding
+        </h3>
+        <p>Ingest the 506 housing records. Check statistical metrics, missing values, duplicates, and target correlations (specifically focusing on rm, lstat, and ptratio).</p>
+      </div>
+
+      <div class="card-glass workflow-card">
+        <div class="workflow-step">03</div>
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+          Data Preparation
+        </h3>
+        <p>Separate target and features. Create scaling pipelines via ColumnTransformer and StandardScaler to stabilize weights, and split data into an 80/20 train-test split.</p>
+      </div>
+
+      <div class="card-glass workflow-card">
+        <div class="workflow-step">04</div>
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+            <line x1="7" y1="2" x2="7" y2="22"></line>
+            <line x1="17" y1="2" x2="17" y2="22"></line>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+          </svg>
+          Modeling
+        </h3>
+        <p>Train multiple linear regression architectures. Fit and test incremental models (from 1 variable up to all 13 features) and rank features using 9 selector algorithms.</p>
+      </div>
+
+      <div class="card-glass workflow-card">
+        <div class="workflow-step">05</div>
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          Evaluation
+        </h3>
+        <p>Assess performance using Train/Test split metrics and 5-Fold Cross Validation. Model 4 (All Features) shows the best generalization and lowest RMSE.</p>
+      </div>
+
+      <div class="card-glass workflow-card">
+        <div class="workflow-step">06</div>
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          Deployment
+        </h3>
+        <p>Save the serialized pipeline using joblib. Build and deploy a premium Streamlit dashboard to Streamlit Cloud for interactive simulations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Algorithms Showcase Section -->
+  <section id="algorithms">
+    <div class="section-header">
+      <span class="section-tag">Machine Learning</span>
+      <h2 class="section-title">10 Common Algorithms</h2>
+      <p class="section-subtitle">A showcase of the standard machine learning tools and algorithms for structural, demographic, and spatial tasks.</p>
+    </div>
+
+    <div class="algos-grid">
+      <!-- 1. Linear Regression -->
+      <div class="algo-card">
+        <div>
+          <div class="algo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+              <line x1="3" y1="12" x2="21" y2="3"></line>
+            </svg>
+          </div>
+          <div class="algo-name">Linear Regression</div>
+          <div class="algo-desc">Models a linear relationship between features and a continuous target variable.</div>
+        </div>
+        <div class="algo-type type-regression">Regression</div>
+      </div>
+
+      <!-- 2. Logistic Regression -->
+      <div class="algo-card">
+        <div>
+          <div class="algo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"></path>
+              <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path>
+              <circle cx="18.7" cy="8" r="1" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="algo-name">Logistic Regression</div>
+          <div class="algo-desc">Estimates binary outcome probabilities using a sigmoid curves.</div>
+        </div>
+        <div class="algo-type type-classification">Classification</div>
+      </div>
+
+      <!-- 3. Decision Tree -->
+      <div class="algo-card">
+        <div>
+          <div class="algo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="3"></circle>
+              <circle cx="6" cy="19" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <path d="M9 8l-3 8M15 8l3 8"></path>
+            </svg>
+          </div>
+          <div class="algo-name">Decision Tree</div>
+          <div class="algo-desc">Uses branching conditions to make predictions or split classifications.</div>
+        </div>
+        <div class="algo-type type-classification" style="background-color:rgba(148, 163, 184, 0.15); color:#cbd5e1; border:1px solid rgba(148, 163, 184, 0.3);">Reg / Class</div>
+      </div>
+
+      <!-- 4. Random Forest -->
+      <div class="algo-card">
+        <div>
+          <div class="algo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <div class="algo-name">Random Forest</div>
+          <div class="algo-desc">Averages predictions from multiple independent decision trees.</div>
+        </div>
+        <div class="algo-type type-classification" style="background-color:rgba(148, 163, 184, 0.15); color:#cbd5e1; border:1px solid rgba(148, 163, 184, 0.3);">Reg / Class</div>
+      </div>
+
+      <!-- 5. Support Vector Machine -->
+      <div class="algo-card">
+        <div>
+          <div class="algo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+              <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+          </div>
+          <div class="algo-name">Support Vector Machine</div>
+          <div class="algo-desc">Finds hyperplanes to maximize margins between distinct data classes.</div>
+        </div>
+        <div class="algo-type type-classification" style="background-color:rgba(148, 163, 184, 0.15); color:#cbd5e1; border:1px solid rgba(148, 163, 184, 0.3);">Reg / Class</div>
+      </div>
+
+      <!-- 6. K-Nearest Neighbors -->
+      <div class="algo-card">
+        <div>
+          <div class="algo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+          </div>
+          <div class="algo-name">K-Nearest Neighbors</div>
+          <div class="algo-desc">Classifies samples based on the proximity of its nearest neighbors.</div>
+        </div>
+        <div class="algo-type type-classification" style="background-color:rgba(148, 163, 184, 0.15); color:#cbd5e1; border:1px solid rgba(148, 163, 184, 0.3);">Reg / Class</div>
+      </div>
+
+      <!-- 7. Naive Bayes -->
+      <div class="algo-card">
+        <div>
+          <div class="algo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="18" r="3"></circle>
+              <circle cx="6" cy="6" r="3"></circle>
+              <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
+              <line x1="6" y1="9" x2="6" y2="21"></line>
+            </svg>
+          </div>
+          <div class="algo-name">Naive Bayes</div>
+          <div class="algo-desc">Probability classifier modeling independent conditional likelihoods.</div>
+        </div>
+        <div class="algo-type type-classification">Classification</div>
+      </div>
+
+      <!-- 8. K-Means Clustering -->
+      <div class="algo-card">
+        <div>
+          <div class="algo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <circle cx="8" cy="10" r="1"></circle>
+              <circle cx="16" cy="10" r="1"></circle>
+              <circle cx="12" cy="14" r="1"></circle>
+            </svg>
+          </div>
+          <div class="algo-name">K-Means Clustering</div>
+          <div class="algo-desc">Partitions datasets into subgroups by centering centroids.</div>
+        </div>
+        <div class="algo-type type-clustering">Clustering</div>
+      </div>
+
+      <!-- 9. Gradient Boosting -->
+      <div class="algo-card">
+        <div>
+          <div class="algo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+          </div>
+          <div class="algo-name">Gradient Boosting</div>
+          <div class="algo-desc">Constructs sequential decision trees to minimize training loss residuals.</div>
+        </div>
+        <div class="algo-type type-classification" style="background-color:rgba(148, 163, 184, 0.15); color:#cbd5e1; border:1px solid rgba(148, 163, 184, 0.3);">Reg / Class</div>
+      </div>
+
+      <!-- 10. Neural Network -->
+      <div class="algo-card">
+        <div>
+          <div class="algo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <circle cx="4" cy="5" r="2"></circle>
+              <circle cx="4" cy="12" r="2"></circle>
+              <circle cx="4" cy="19" r="2"></circle>
+              <circle cx="20" cy="5" r="2"></circle>
+              <circle cx="20" cy="12" r="2"></circle>
+              <circle cx="20" cy="19" r="2"></circle>
+              <line x1="6" y1="5" x2="9" y2="10.5"></line>
+              <line x1="6" y1="12" x2="9" y2="12"></line>
+              <line x1="6" y1="19" x2="9" y2="13.5"></line>
+              <line x1="15" y1="10.5" x2="18" y2="5"></line>
+              <line x1="15" y1="12" x2="18" y2="12"></line>
+              <line x1="15" y1="13.5" x2="18" y2="19"></line>
+            </svg>
+          </div>
+          <div class="algo-name">Neural Network</div>
+          <div class="algo-desc">Employs hidden layers of computational nodes to model non-linear links.</div>
+        </div>
+        <div class="algo-type type-classification" style="background-color:rgba(148, 163, 184, 0.15); color:#cbd5e1; border:1px solid rgba(148, 163, 184, 0.3);">Reg / Class</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Model Results Section -->
+  <section id="results">
+    <div class="section-header">
+      <span class="section-tag">Model Benchmark</span>
+      <h2 class="section-title">Model Results</h2>
+      <p class="section-subtitle">Comparing our 4 core Multiple Linear Regression configurations and explaining our final selection.</p>
+    </div>
+
+    <div class="results-container">
+      <div class="results-left">
+        <h3>Model Progression</h3>
+        <p>We evaluated incremental feature combinations. The performance highlights how adding critical variables reduces error and stabilizes cross-validation scores.</p>
+        
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Configuration</th>
+              <th>Features Used</th>
+              <th>Test R²</th>
+              <th>Test RMSE</th>
+              <th>CV R² Mean</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Model 1</td>
+              <td>rm only</td>
+              <td>0.370757</td>
+              <td>$6.79k</td>
+              <td>0.473312</td>
+            </tr>
+            <tr>
+              <td>Model 2</td>
+              <td>rm + lstat</td>
+              <td>0.573958</td>
+              <td>$5.59k</td>
+              <td>0.623752</td>
+            </tr>
+            <tr>
+              <td>Model 3</td>
+              <td>rm + lstat + ptratio</td>
+              <td>0.630253</td>
+              <td>$5.21k</td>
+              <td>0.664056</td>
+            </tr>
+            <tr class="model-highlight">
+              <td>Model 4 (Final)</td>
+              <td>All 13 Features</td>
+              <td>0.668759</td>
+              <td>$4.93k</td>
+              <td>0.715222</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="results-right">
+        <div class="final-model-box">
+          <div class="final-model-badge">Deployed Model</div>
+          <h3>Model 4: All Features</h3>
+          
+          <div class="final-model-kpi">
+            <div>
+              <span class="kpi-value">0.66876</span>
+              <span class="kpi-label">Test R² Score</span>
+            </div>
+            <div>
+              <span class="kpi-value">$4.93k</span>
+              <span class="kpi-label">Test RMSE</span>
+            </div>
+            <div>
+              <span class="kpi-value">0.71522</span>
+              <span class="kpi-label">CV R² Mean</span>
+            </div>
+          </div>
+
+          <h4 style="margin-bottom: 0.5rem; font-size: 1.05rem; color: var(--text-white);">Fitted Standardized Equation:</h4>
+          <div class="equation-box">
+            <code>medv = 22.53 - 0.93*crim + 1.08*zn + 0.14*indus + 0.68*chas - 2.06*nox + 2.67*rm + 0.02*age - 3.10*dis + 2.66*rad - 2.08*tax - 2.06*ptratio + 0.85*b - 3.74*lstat</code>
+          </div>
+          <p style="font-size: 0.85rem; line-height: 1.5;">Since the variables are standardized (mean=0, variance=1), the coefficient weights represent change in medv per standard deviation change. <strong>lstat</strong> and <strong>dis</strong> represent strong negative factors, while <strong>rm</strong>, <strong>rad</strong>, and <strong>zn</strong> represent positive price multipliers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Selection Performance Section -->
+  <section id="features">
+    <div class="section-header">
+      <span class="section-tag">Feature Selection</span>
+      <h2 class="section-title">Advanced Selection Analysis</h2>
+      <p class="section-subtitle">Comparing 9 selection algorithms to discover the optimal feature subsets.</p>
+    </div>
+
+    <div class="feature-content">
+      <div class="img-container">
+        <img src="feature_selection_performance_allinone.png" alt="9 Feature Selection Methods Performance Comparison Curves">
+      </div>
+
+      <div class="feature-text-block">
+        <h3>Sub-feature Consistency</h3>
+        <p>To identify whether the model's performance can be achieved with fewer features, we executed 9 separate feature selectors and tracked their curves as the feature subset size (k) expanded from 1 to 5.</p>
+        <p>Across all 9 algorithms, <strong>lstat</strong> (lower-status demographic density) and <strong>rm</strong> (average room count) emerged as the top two critical components, confirming the model's structural and demographic importance.</p>
+        
+        <h4>Implemented Selectors:</h4>
+        <div class="algo-tags">
+          <span class="algo-tag">Pearson Correlation</span>
+          <span class="algo-tag">Spearman Correlation</span>
+          <span class="algo-tag">F-test Regression</span>
+          <span class="algo-tag">Mutual Info</span>
+          <span class="algo-tag">RFE (Recursive Elimination)</span>
+          <span class="algo-tag">Sequential Forward (SFS)</span>
+          <span class="algo-tag">Sequential Backward (SBS)</span>
+          <span class="algo-tag">Lasso L1 Selection</span>
+          <span class="algo-tag">Random Forest Importance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Simulator Widget -->
+  <section id="simulator" class="simulator-section">
+    <div class="section-header">
+      <span class="section-tag">Interactive Preview</span>
+      <h2 class="section-title">Live House Price Simulator</h2>
+      <p class="section-subtitle">Slide the parameters below to calculate property value predictions using the standardized final model weights.</p>
+    </div>
+
+    <div class="sim-grid">
+      <div class="card-glass sim-inputs">
+        <div class="sim-input-group">
+          <label for="slide-rm">Average Rooms per Dwelling (rm)</label>
+          <div class="sim-slider-container">
+            <input type="range" id="slide-rm" min="3.0" max="9.0" step="0.1" value="6.5">
+            <span class="sim-slider-value" id="val-rm">6.5</span>
+          </div>
+        </div>
+
+        <div class="sim-input-group">
+          <label for="slide-lstat">Lower Status Population Density % (lstat)</label>
+          <div class="sim-slider-container">
+            <input type="range" id="slide-lstat" min="1.0" max="40.0" step="0.5" value="12.0">
+            <span class="sim-slider-value" id="val-lstat">12.0</span>
+          </div>
+        </div>
+
+        <div class="sim-input-group">
+          <label for="slide-ptratio">Pupil-Teacher Ratio (ptratio)</label>
+          <div class="sim-slider-container">
+            <input type="range" id="slide-ptratio" min="12.0" max="23.0" step="0.2" value="18.0">
+            <span class="sim-slider-value" id="val-ptratio">18.0</span>
+          </div>
+        </div>
+
+        <div class="sim-input-group">
+          <label for="slide-nox">Nitric Oxide Pollution parts/10M (nox)</label>
+          <div class="sim-slider-container">
+            <input type="range" id="slide-nox" min="0.3" max="0.9" step="0.01" value="0.53">
+            <span class="sim-slider-value" id="val-nox">0.53</span>
+          </div>
+        </div>
+
+        <div class="sim-input-group">
+          <label for="slide-dis">Weighted Distance to Job Centres (dis)</label>
+          <div class="sim-slider-container">
+            <input type="range" id="slide-dis" min="1.0" max="12.0" step="0.1" value="4.0">
+            <span class="sim-slider-value" id="val-dis">4.0</span>
+          </div>
+        </div>
+
+        <div class="sim-input-group">
+          <label for="slide-tax">Property Tax Rate per $10k (tax)</label>
+          <div class="sim-slider-container">
+            <input type="range" id="slide-tax" min="180" max="720" step="10" value="300">
+            <span class="sim-slider-value" id="val-tax">300</span>
+          </div>
+        </div>
+
+        <div class="sim-input-group">
+          <label for="slide-crim">Crime Rate per Capita (crim)</label>
+          <div class="sim-slider-container">
+            <input type="range" id="slide-crim" min="0.0" max="10.0" step="0.1" value="0.1">
+            <span class="sim-slider-value" id="val-crim">0.1</span>
+          </div>
+        </div>
+
+        <div class="sim-input-group">
+          <label for="slide-chas">Charles River Proximity (chas)</label>
+          <div style="margin-top: 5px;">
+            <select id="slide-chas" style="background:#0f172a; color:#f8fafc; border:1px solid var(--glass-border); padding:5px 10px; border-radius:6px; outline:none; font-family:var(--font-body);">
+              <option value="0">No (Does not border river)</option>
+              <option value="1" selected>Yes (Borders Charles River)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-outputs">
+        <div class="sim-result-card">
+          <span class="sim-result-title">Predicted Median Valuation</span>
+          <span class="sim-result-value" id="predicted-price">$27,139.66</span>
+          <p style="font-size:0.82rem; color:var(--text-slate); margin-top:0.5rem; line-height:1.4;">
+            This prediction is computed in real-time using the standardized weights of the finalized 13-feature Multiple Linear Regression model.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Streamlit Demo Callout -->
+  <section>
+    <div class="demo-cta-box card-glass">
+      <h3>Explore the Interactive Dashboard</h3>
+      <p>Go deeper by running custom test splits, selecting alternative models (Lasso, Decision Tree, Random Forest), checking feature consensus, and reviewing the winner frontier metrics.</p>
+      <a href="https://your-streamlit-app.streamlit.app" target="_blank" class="btn btn-primary" id="open-streamlit-btn-2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+        Open Interactive Dashboard
+      </a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="section-header">
+      <span class="section-tag">Project Meta</span>
+      <h2 class="section-title">About the Project</h2>
+      <p class="section-subtitle">Details about the tech stack, decoupling architecture, and developer profile.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-left">
+        <h3>Decoupled Machine Learning Architecture</h3>
+        <p>This study demonstrates a professional decoupled workflow for Machine Learning projects. The frontend portfolio (hosted on GitHub Pages) acts as a static client-facing presentation layer, delivering high performance, rich animations, and instant simulations via client-side calculations.</p>
+        <p>The backend (hosted on Streamlit Cloud) serves as the developer/analyst dashboard, exposing real-time training parameters, exploratory charts, and custom feature selection selectors built on Python.</p>
+      </div>
+
+      <div class="about-right">
+        <h3>Technology Stack</h3>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <div>
+              <strong>Python & Sklearn</strong>
+              <p style="font-size:0.75rem;">Modeling and Pipeling</p>
+            </div>
+          </div>
+
+          <div class="tech-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+              <line x1="7" y1="2" x2="7" y2="22"></line>
+              <line x1="17" y1="2" x2="17" y2="22"></line>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+            </svg>
+            <div>
+              <strong>Streamlit</strong>
+              <p style="font-size:0.75rem;">Interactive Back Office</p>
+            </div>
+          </div>
+
+          <div class="tech-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+            <div>
+              <strong>HTML5 & CSS3</strong>
+              <p style="font-size:0.75rem;">Responsive Glassmorphic UI</p>
+            </div>
+          </div>
+
+          <div class="tech-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 14 14"></polyline>
+            </svg>
+            <div>
+              <strong>Vanilla JS</strong>
+              <p style="font-size:0.75rem;">Dynamic Interactions</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-container">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Boston Housing AI Lab</span>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#workflow">CRISP-DM</a>
+        <a href="#results">Results</a>
+        <a href="#simulator">Simulator</a>
+      </div>
+      <p class="footer-copy">Boston Housing AI Lab &copy; 2026. Designed for Portfolio Showcase. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
