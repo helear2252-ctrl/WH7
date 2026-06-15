@@ -40,15 +40,29 @@ st.markdown("""
     <style>
     /* Main body and app container alignment */
     .stApp {
-        background: radial-gradient(circle at 50% 10%, #0f172a 0%, #020617 100%);
+        background: radial-gradient(circle at 50% 10%, #e0f2fe 0%, #f8fafc 100%);
         font-family: 'Plus Jakarta Sans', sans-serif;
-        color: #f8fafc;
+        color: #0f172a;
     }
     
     /* Sidebar styling */
     section[data-testid="stSidebar"] {
-        background-color: #0f172a !important;
-        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        background-color: #f1f5f9 !important;
+        border-right: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    /* Sidebar text colors */
+    section[data-testid="stSidebar"] h1, 
+    section[data-testid="stSidebar"] h2, 
+    section[data-testid="stSidebar"] h3, 
+    section[data-testid="stSidebar"] h4, 
+    section[data-testid="stSidebar"] h5, 
+    section[data-testid="stSidebar"] h6, 
+    section[data-testid="stSidebar"] p, 
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] .stMarkdown,
+    section[data-testid="stSidebar"] div[data-testid="stWidgetLabel"] p {
+        color: #0f172a !important;
     }
     
     /* Headers & Typography */
@@ -56,20 +70,21 @@ st.markdown("""
         font-family: 'Outfit', sans-serif !important;
         font-weight: 600 !important;
         letter-spacing: -0.02em !important;
+        color: #0f172a !important;
     }
     
     .gradient-title {
-        background: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%);
+        background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         font-weight: 800 !important;
         font-size: 2.8rem !important;
         margin-bottom: 0.5rem !important;
-        text-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+        text-shadow: 0 0 30px rgba(79, 70, 229, 0.1);
     }
     
     .gradient-subtitle {
-        color: #94a3b8;
+        color: #475569;
         font-size: 1.1rem !important;
         font-weight: 400 !important;
         margin-bottom: 2rem !important;
@@ -78,21 +93,22 @@ st.markdown("""
     
     /* Custom Card Design (Glassmorphism) */
     .glass-card {
-        background: rgba(15, 23, 42, 0.45);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(99, 102, 241, 0.12);
         border-radius: 16px;
         padding: 24px;
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.05);
         margin-bottom: 1.5rem;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        color: #334155;
     }
     
     .glass-card:hover {
         transform: translateY(-4px);
         border-color: rgba(99, 102, 241, 0.3);
-        box-shadow: 0 12px 40px 0 rgba(99, 102, 241, 0.15);
+        box-shadow: 0 12px 40px 0 rgba(99, 102, 241, 0.12);
     }
     
     /* KPI Metric styling overrides */
@@ -100,14 +116,14 @@ st.markdown("""
         font-family: 'Outfit', sans-serif !important;
         font-size: 2.2rem !important;
         font-weight: 700 !important;
-        background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+        background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
     
     div[data-testid="stMetricLabel"] {
         font-family: 'Plus Jakarta Sans', sans-serif !important;
-        color: #94a3b8 !important;
+        color: #475569 !important;
         font-size: 0.9rem !important;
         text-transform: uppercase;
         letter-spacing: 0.05em;
@@ -116,9 +132,9 @@ st.markdown("""
     /* Custom badges */
     .feature-badge {
         display: inline-block;
-        background: rgba(56, 189, 248, 0.1);
-        color: #38bdf8;
-        border: 1px solid rgba(56, 189, 248, 0.2);
+        background: rgba(14, 165, 233, 0.1);
+        color: #0369a1;
+        border: 1px solid rgba(14, 165, 233, 0.25);
         padding: 4px 12px;
         border-radius: 20px;
         font-size: 0.8rem;
@@ -128,9 +144,9 @@ st.markdown("""
     
     .feature-badge-gold {
         display: inline-block;
-        background: rgba(99, 102, 241, 0.15);
-        color: #a5b4fc;
-        border: 1px solid rgba(99, 102, 241, 0.3);
+        background: rgba(79, 70, 229, 0.1);
+        color: #4338ca;
+        border: 1px solid rgba(79, 70, 229, 0.25);
         padding: 4px 12px;
         border-radius: 20px;
         font-size: 0.8rem;
@@ -149,7 +165,7 @@ st.markdown("""
         color: #64748b;
         font-size: 0.85rem;
         margin-top: 4rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
         padding-top: 2rem;
     }
 
@@ -162,8 +178,8 @@ st.markdown("""
     }
 
     .algo-card {
-        background: linear-gradient(#0f172a, #0f172a) padding-box,
-                    linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(56, 189, 248, 0.3)) border-box;
+        background: linear-gradient(#ffffff, #ffffff) padding-box,
+                    linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(56, 189, 248, 0.2)) border-box;
         border: 1.5px solid transparent;
         border-radius: 12px;
         padding: 20px;
@@ -177,35 +193,35 @@ st.markdown("""
 
     .algo-card:hover {
         transform: translateY(-6px);
-        box-shadow: 0 12px 30px rgba(99, 102, 241, 0.25);
+        box-shadow: 0 12px 30px rgba(99, 102, 241, 0.15);
         border-color: transparent;
-        background: linear-gradient(#0f172a, #0f172a) padding-box,
-                    linear-gradient(135deg, #6366f1, #38bdf8) border-box;
+        background: linear-gradient(#ffffff, #ffffff) padding-box,
+                    linear-gradient(135deg, #4f46e5, #0ea5e9) border-box;
     }
 
     .algo-icon-wrapper {
         width: 44px;
         height: 44px;
-        background: rgba(99, 102, 241, 0.1);
+        background: rgba(99, 102, 241, 0.08);
         border-radius: 8px;
         display: flex;
         align-items: center;
         justify-content: center;
         margin-bottom: 15px;
-        color: #38bdf8;
+        color: #0284c7;
     }
 
     .algo-title {
         font-family: 'Outfit', sans-serif;
         font-size: 1.15rem;
         font-weight: 700;
-        color: #f8fafc;
+        color: #0f172a;
         margin-bottom: 8px;
     }
 
     .algo-desc {
         font-size: 0.85rem;
-        color: #94a3b8;
+        color: #475569;
         line-height: 1.5;
         margin-bottom: 15px;
         flex-grow: 1;
@@ -221,21 +237,48 @@ st.markdown("""
     }
 
     .badge-regression {
-        background-color: rgba(56, 189, 248, 0.15);
-        color: #38bdf8;
-        border: 1px solid rgba(56, 189, 248, 0.3);
+        background-color: rgba(14, 165, 233, 0.1);
+        color: #0369a1;
+        border: 1px solid rgba(14, 165, 233, 0.25);
     }
 
     .badge-classification {
-        background-color: rgba(99, 102, 241, 0.15);
-        color: #a5b4fc;
-        border: 1px solid rgba(99, 102, 241, 0.3);
+        background-color: rgba(79, 70, 229, 0.1);
+        color: #4338ca;
+        border: 1px solid rgba(79, 70, 229, 0.25);
     }
 
     .badge-clustering {
         background-color: rgba(16, 185, 129, 0.15);
-        color: #34d399;
-        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: #047857;
+        border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    /* Table Styling */
+    table.table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.5rem 0;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(99, 102, 241, 0.12);
+    }
+    table.table th {
+        background: rgba(99, 102, 241, 0.08);
+        color: #0f172a;
+        font-weight: 700;
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 2px solid rgba(99, 102, 241, 0.15);
+    }
+    table.table td {
+        padding: 12px 16px;
+        border-bottom: 1px solid rgba(99, 102, 241, 0.08);
+        color: #334155;
+    }
+    table.table tr:hover {
+        background: rgba(99, 102, 241, 0.04);
     }
     </style>
 """, unsafe_allow_html=True)
@@ -469,8 +512,8 @@ if selected_view != "🤖 10 Algorithms Showcase":
     with col1:
         st.markdown(f"""
             <div class="glass-card" style="margin-bottom: 0;">
-                <div style="font-size: 0.9rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em;">Best Selection Strategy</div>
-                <div style="font-size: 1.6rem; font-family: 'Outfit'; font-weight: 700; color: #38bdf8; margin-top: 8px;">{best_method_row['Method']}</div>
+                <div style="font-size: 0.9rem; color: #475569; text-transform: uppercase; letter-spacing: 0.05em;">Best Selection Strategy</div>
+                <div style="font-size: 1.6rem; font-family: 'Outfit'; font-weight: 700; color: #0284c7; margin-top: 8px;">{best_method_row['Method']}</div>
             </div>
         """, unsafe_allow_html=True)
 
@@ -492,8 +535,8 @@ if selected_view != "🤖 10 Algorithms Showcase":
     with col4:
         st.markdown(f"""
             <div class="glass-card" style="padding: 20px; margin-bottom: 0;">
-                <div style="font-size: 0.9rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em;">Optimal Feature Count</div>
-                <div style="font-size: 2.2rem; font-family: 'Outfit'; font-weight: 700; color: #6366f1; margin-top: 4px;">{best_method_row['Number of Features']}</div>
+                <div style="font-size: 0.9rem; color: #475569; text-transform: uppercase; letter-spacing: 0.05em;">Optimal Feature Count</div>
+                <div style="font-size: 2.2rem; font-family: 'Outfit'; font-weight: 700; color: #4f46e5; margin-top: 4px;">{best_method_row['Number of Features']}</div>
             </div>
         """, unsafe_allow_html=True)
 
@@ -539,7 +582,7 @@ stepwise_df = pd.DataFrame(stepwise_records)
 st.markdown(f"""
     <div style="display:flex; align-items:center; gap:12px; margin-bottom:1.5rem;">
         <div style="font-size:1.6rem;">{selected_view.split()[0]}</div>
-        <div style="font-size:1.3rem; font-family:'Outfit',sans-serif; font-weight:600; color:#e2e8f0;">
+        <div style="font-size:1.3rem; font-family:'Outfit',sans-serif; font-weight:600; color:#0f172a;">
             {' '.join(selected_view.split()[1:])}
         </div>
     </div>
@@ -612,7 +655,7 @@ elif show_inspector:
         if "Linear" in model_type or "Lasso" in model_type:
             st.markdown("""
                 <div style="background-color: rgba(99, 102, 241, 0.08); border-left: 4px solid #6366f1; padding: 15px; border-radius: 4px; margin-top: 15px;">
-                    <h6 style="color:#a5b4fc; margin-top:0;">💡 Linear Model Interpretation:</h6>
+                    <h6 style="color:#4338ca; margin-top:0; font-family:'Outfit',sans-serif; font-weight:700;">💡 Linear Model Interpretation:</h6>
                     Coefficients represent the change in target value (medv in $1000s) per standard deviation change of the feature.
                     Standardization helps prevent columns with larger scales (like tax) from artificially dominating weights.
                 </div>
@@ -620,7 +663,7 @@ elif show_inspector:
         else:
             st.markdown("""
                 <div style="background-color: rgba(56, 189, 248, 0.08); border-left: 4px solid #38bdf8; padding: 15px; border-radius: 4px; margin-top: 15px;">
-                    <h6 style="color:#e0f2fe; margin-top:0;">🌲 Tree Model Interpretation:</h6>
+                    <h6 style="color:#0369a1; margin-top:0; font-family:'Outfit',sans-serif; font-weight:700;">🌲 Tree Model Interpretation:</h6>
                     Tree-based models calculate feature importance based on split variance reduction (MSE reduction). 
                     These importances sum to 1.0, representing each feature's contribution to tree splits.
                 </div>
@@ -699,15 +742,15 @@ elif show_simulator:
         
         # Display visually
         st.markdown(f"""
-            <div style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(2, 6, 23, 0.95) 100%); 
-                        border: 1px solid rgba(99, 102, 241, 0.2); 
+            <div style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 249, 255, 0.9) 100%); 
+                        border: 1px solid rgba(99, 102, 241, 0.25); 
                         border-radius: 12px; 
                         padding: 30px; 
                         text-align: center;
-                        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+                        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
                         margin-top: 20px;">
-                <div style="font-size: 1rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; font-weight:600;">Predicted House Value</div>
-                <div style="font-size: 2.8rem; font-family: 'Outfit'; font-weight: 800; color: #38bdf8; margin: 15px 0;">${predicted_price * 1000:,.2f}</div>
+                <div style="font-size: 1rem; color: #475569; text-transform: uppercase; letter-spacing: 0.08em; font-weight:600;">Predicted House Value</div>
+                <div style="font-size: 2.8rem; font-family: 'Outfit'; font-weight: 800; color: #0284c7; margin: 15px 0;">${predicted_price * 1000:,.2f}</div>
                 <div style="font-size: 0.85rem; color: #64748b; font-style: italic;">
                     Fitted model: {model_type} | selection: {sim_method_name} (Scale: {predicted_price:.2f}k)
                 </div>
@@ -938,16 +981,16 @@ elif show_frontier:
 
     best_k_overall = best_per_k_df.loc[best_per_k_df["R2"].idxmax()]
     st.markdown(f"""
-        <div style="background: linear-gradient(135deg, rgba(99,102,241,0.10), rgba(56,189,248,0.04));
+        <div style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(56, 189, 248, 0.04));
                     border-left: 4px solid #6366f1; padding: 18px 22px;
                     border-radius: 8px; margin-top: 16px;">
-            <h6 style="color:#a5b4fc; margin:0 0 8px 0;">💡 Optimal Configuration</h6>
-            <p style="margin:0; color:#cbd5e1;">
-                Best overall: <b style="color:#38bdf8;">k = {int(best_k_overall['Number of Features (k)'])} features</b>
-                using <b style="color:#38bdf8;">{best_k_overall['Best Method']}</b> —
+            <h6 style="color:#4338ca; margin:0 0 8px 0; font-family:'Outfit',sans-serif; font-weight:700;">💡 Optimal Configuration</h6>
+            <p style="margin:0; color:#334155;">
+                Best overall: <b style="color:#0369a1;">k = {int(best_k_overall['Number of Features (k)'])} features</b>
+                using <b style="color:#0369a1;">{best_k_overall['Best Method']}</b> —
                 R² = <b>{best_k_overall['R2']:.5f}</b>,
                 RMSE = <b>${best_k_overall['RMSE']:.2f}k</b><br>
-                <span style="color:#94a3b8;">Features: <i>{best_k_overall['Features Selected']}</i></span>
+                <span style="color:#64748b;">Features: <i>{best_k_overall['Features Selected']}</i></span>
             </p>
         </div>
     """, unsafe_allow_html=True)

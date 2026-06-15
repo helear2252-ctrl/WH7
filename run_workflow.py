@@ -242,6 +242,13 @@ def main():
     ax2.plot(ks, best_mse_per_k, color="#f59e0b", linewidth=2.5, linestyle="--",
              marker="D", markersize=6, zorder=10, label="Best (Frontier)", alpha=0.95)
 
+    # Highlight sweet spot (k=7)
+    for ax in [ax1, ax2]:
+        ax.axvline(x=7, color="#b91c1c", linestyle="--", linewidth=2.0, alpha=0.7)
+        
+    ax1.text(7.2, 0.30, "Sweet Spot (k=7)", color="#b91c1c", fontsize=9.5, fontweight='bold')
+    ax2.text(7.2, 50.0, "Sweet Spot (k=7)", color="#b91c1c", fontsize=9.5, fontweight='bold')
+
     ax1.legend(loc='lower right', ncol=2, frameon=True, facecolor='white', edgecolor='lightgray', fontsize=8.5)
     ax2.legend(loc='upper right', ncol=2, frameon=True, facecolor='white', edgecolor='lightgray', fontsize=8.5)
 

@@ -208,12 +208,12 @@ ax2.set_ylim(20.0, 65.0)
 ax2.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, loc: "{:.1f}".format(x)))
 ax2.grid(True, linestyle="--", alpha=0.6)
 
-# Highlight sweet spot (k=3 for Boston Housing)
+# Highlight sweet spot (k=7 for Boston Housing)
 for ax in [ax1, ax2]:
-    ax.axvline(x=3, color="#b91c1c", linestyle=":", linewidth=2.0, alpha=0.7)
+    ax.axvline(x=7, color="#b91c1c", linestyle="--", linewidth=2.0, alpha=0.7)
     
-ax1.text(3.2, 0.30, "Sweet Spot (k=3)", color="#b91c1c", fontsize=9.5, fontweight='bold')
-ax2.text(3.2, 60.0, "Sweet Spot (k=3)", color="#b91c1c", fontsize=9.5, fontweight='bold')
+ax1.text(7.2, 0.30, "Sweet Spot (k=7)", color="#b91c1c", fontsize=9.5, fontweight='bold')
+ax2.text(7.2, 60.0, "Sweet Spot (k=7)", color="#b91c1c", fontsize=9.5, fontweight='bold')
 
 # ── Performance Frontier: best method at each k ──────────────────────────────
 best_r2_per_k = []
